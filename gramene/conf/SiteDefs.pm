@@ -7,18 +7,19 @@ sub update_conf {
   $SiteDefs::ENSEMBL_SERVERNAME             = 'vitis-ensembl.gramene.org';
 #  $SiteDefs::ENSEMBL_SERVERNAME             = 'dev.gramene.org';
 
+  $SiteDefs::GRM_SERVERNAME = 'vitis.gramene.org/';
+
   $SiteDefs::ENSEMBL_MAX_PROCESS_SIZE     = 2000000; 
   $SiteDefs::ENSEMBL_BASE_URL     = $SiteDefs::ENSEMBL_SERVERNAME;
-  $SiteDefs::SITE_RELEASE_VERSION = 3; 
+  $SiteDefs::SITE_RELEASE_VERSION = 4; 
   $SiteDefs::SITE_RELEASE_VERSION_EG = 32;
   #$SiteDefs::ENSEMBL_VERSION = 65;
-  $SiteDefs::SITE_RELEASE_DATE    = 'May 2022';  #'Dec 2017';
+  $SiteDefs::SITE_RELEASE_DATE    = 'Feb 2024';  #'Dec 2017';
   $SiteDefs::SITE_NAME            = 'GrameneVits';
-  $SiteDefs::ENSEMBL_SITETYPE           = 'GrameneVitis';
- # $SiteDefs::SITE_FTP             = 'ftp://ftp.gramene.org/pub';
-#  $SiteDefs::OGE_FTP_URL          = 'ftp://ftp.gramene.org/pub/gramene/oge/release-current'
-  $SiteDefs::PE_URL             = 'http://plants.ensembl.org';
-  $SiteDefs::ENSEMBL_PORT       = 86;
+  $SiteDefs::ENSEMBL_SITETYPE           = 'Ensembl Plants'; #cannot be anyother name, this is a controled term used by division in metadata database
+  $SiteDefs::PE_URL             = 'https://plants.ensembl.org';
+  $SiteDefs::SITE_FTP         = 'https://ftp.gramene.org/vitis/';
+  $SiteDefs::ENSEMBL_PORT       = 89;
   $SiteDefs::ENSEMBL_PROXY_PORT = 80; # Port used for self-referential URLs
   $SiteDefs::ENSEMBL_USER       = 'nobody';#getpwuid($>);          
   $SiteDefs::ENSEMBL_GROUP      = 'nobody';#getgrgid($));           
@@ -28,13 +29,45 @@ sub update_conf {
 
   $SiteDefs::MAX_PROCESS_SIZE = 2000000;
 
+  $SiteDefs::VCFTOOLS_PERL_LIB    = $SiteDefs::ENSEMBL_SERVERROOT . "/vcftools/src/perl/";
+  $SiteDefs::GRAPHIC_TTF_PATH = '/usr/share/fonts/msttcore/';
+  $SiteDefs::SPECIES_IMAGE_DIR  = $SiteDefs::ENSEMBL_SERVERROOT . '/gramene-live/gramene/htdocs/i/species/48/';
+
+  $SiteDefs::EG_DIVISION      = 'plants';
+
+  $SiteDefs::HTSLIB_DIR = $SiteDefs::ENSEMBL_SERVERROOT . '/htslib/';
+
+#  @SiteDefs::ENSEMBL_PERL_DIRS =
+#      ( $SiteDefs::ENSEMBL_WEBROOT.'/perl',
+#        $SiteDefs::ENSEMBL_SERVERROOT.'/eg-web-common/perl',
+#        $SiteDefs::ENSEMBL_SERVERROOT.'/eg-web-plants/perl',
+#      );
+
+   $SiteDefs::DOCSEARCH_INDEX_DIR = $SiteDefs::ENSEMBL_SERVERROOT.'/eg-web-plants/data/docsearch';
+
+    $SiteDefs::ENA_COLLECTION_ID = 224;
+
+    $SiteDefs::ENA_SAMPLE_SEQ = "MDDCRFETSELQASVMISTPLFTDSWSSCNTANCNGSIKIHDIAGITYVAIPAVSMIQLGNLVGLPVTGDVLFPGLSSDEPLPMVDAAILKLF
+SRSFLGGSIPDNSYQAGVALAVEALGFSNDDTSGVLVKECIETATRIVRAPILRSAELANELASVLPARLEIQWYKDRCDASEEQLGYYDFFKRYSLKRDFKVNMSRIRLAKFWDTVIKMVETNEL
+GYENEIEMVVDESDAMET";
+
+    $SiteDefs::GXA = 1;
+
+    $SiteDefs::ENSEMBL_HMMER_ENABLED  = 1;
+
 
   $SiteDefs::SAMTOOLS_DIR = $SiteDefs::ENSEMBL_SERVERROOT.'/samtools'; 
 
-  $SiteDefs::ENSEMBL_DEBUG_FLAGS             = 0; # 24;
+  $SiteDefs::ENSEMBL_DEBUG_FLAGS             = 24;
   $SiteDefs::ENSEMBL_LONGPROCESS_MINTIME     = 10;
 
-  $SiteDefs::EBEYE_REST_ENDPOINT     = 'http://leffe:8803';
+  $SiteDefs::EBEYE_REST_ENDPOINT     = 'https://data.gramene.org/grapevine-ebeye4'; 
+  #'https://leffe:8803';
+
+  $SiteDefs::GDPR_VERSION                 = 1;
+  $SiteDefs::GDPR_COOKIE_NAME             = 'gdpr';
+
+
 #'http://data.gramene.org/vitis-ebeye53';
 #'http://data.gramene.org/ebeye' . $SiteDefs::SITE_RELEASE_VERSION;
 
@@ -55,7 +88,7 @@ sub update_conf {
 $SiteDefs::ENSEMBL_VEP_CACHE_DIR              = "/usr/local/ensembl-live/tools_data/vep/";
 $SiteDefs::ENSEMBL_VEP_PLUGIN_DATA_DIR        = "/usr/local/ensembl-live/tools_data/vep/Plugins";                       # path to vep plugin data files on the LSF host (or local machine if job running locally) 
  
-push @$SiteDefs::ENSEMBL_EXTRA_INC, '/usr/local/ensembl-live/htslib', '/usr/local/BioPerl-1.6.922', '/usr/local/ensembl-live/ensembl-io/modules', '/usr/local/ensembl-live/ensembl-funcgen/modules', '/usr/local/ensembl-live/ensembl-variation/modules';
+push @$SiteDefs::ENSEMBL_EXTRA_INC, '/usr/local/ensembl-live/htslib', '/usr/local/src/BioPerl-1.6.924', '/usr/local/ensembl-live/ensembl-io/modules', '/usr/local/ensembl-live/ensembl-funcgen/modules', '/usr/local/ensembl-live/ensembl-variation/modules';
 
  
 $SiteDefs::ENSEMBL_VEP_SCRIPT_DEFAULT_OPTIONS = {                                                 # Default options for command line vep script (keys with value undef get ignored)
@@ -76,10 +109,10 @@ $SiteDefs::ENSEMBL_VEP_SCRIPT_DEFAULT_OPTIONS = {                               
 
   #----------
   # Logging
-  $SiteDefs::ENSEMBL_LOGDIR = $SiteDefs::ENSEMBL_SERVERROOT."/logs";
-  $SiteDefs::ENSEMBL_PIDFILE   = "$SiteDefs::ENSEMBL_LOGDIR/httpd.pid";
-  $SiteDefs::ENSEMBL_ERRORLOG  = "$SiteDefs::ENSEMBL_LOGDIR/error.log";
-  $SiteDefs::ENSEMBL_CUSTOMLOG = "$SiteDefs::ENSEMBL_LOGDIR/access.log combined";
+  $SiteDefs::ENSEMBL_LOGDIR = $SiteDefs::ENSEMBL_SERVERROOT . "/logs";
+  $SiteDefs::ENSEMBL_PIDFILE   = $SiteDefs::ENSEMBL_LOGDIR . "/httpd.pid";
+  $SiteDefs::ENSEMBL_ERRORLOG  = $SiteDefs::ENSEMBL_LOGDIR . "/error.log";
+  $SiteDefs::ENSEMBL_CUSTOMLOG = $SiteDefs::ENSEMBL_LOGDIR . "/access.log combined";
 #our $ENSEMBL_LOGDIR               = defer { "$ENSEMBL_SYS_DIR/logs/$ENSEMBL_SERVER_SIGNATURE" };              # Path for log files
 #our $ENSEMBL_PIDFILE              = defer { "$ENSEMBL_LOGDIR/httpd.pid" };                                    # httpd process id
 #our $ENSEMBL_ERRORLOG             = defer { "$ENSEMBL_LOGDIR/error_log" };                                    # Error log file
@@ -103,52 +136,58 @@ $SiteDefs::ENSEMBL_VEP_SCRIPT_DEFAULT_OPTIONS = {                               
   #GeoLiteCity database file
   $SiteDefs::GEOCITY_DAT = $SiteDefs::ENSEMBL_SERVERROOT.'/geocity/GeoLiteCity.dat';
 
+  $SiteDefs::ENSEMBL_TOOLS_LIST = [
+    'Blast'             => 'BLAST/BLAT',
+  ];
+
   #----------
   # Species stuff
 
-  $SiteDefs::ENSEMBL_DATASETS           = [];
-  $SiteDefs::ENSEMBL_PRIMARY_SPECIES    = 'Vitis_vinifera'; # Default
-  $SiteDefs::ENSEMBL_SECONDARY_SPECIES  = 'Arabidopsis_thaliana';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_cabsauvignon';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_carmenere';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_chardonnay'; 
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_merlot';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_flamepac';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_syldvit3351';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_concord10x';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_sylc12';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_zinfandel';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_vinifera';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_viniferapn40024'; 
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_corinthseedless';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_corinthseeded';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_cabfranc';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_nebbiolo';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_riesling';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_arizonica';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Vitis_rotundifolia';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Arabidopsis_thaliana';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Chlamydomonas_reinhardtii';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Sorghum_bicolor';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Zea_maysb73v4';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Zea_maysb73';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Selaginella_moellendorffii';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Drosophila_melanogaster';
-  push @{$SiteDefs::ENSEMBL_DATASETS}, 'Oryza_sativa';
+  $SiteDefs::ENSEMBL_PRIMARY_SPECIES    = 'vitis_vinifera'; # Default
+  $SiteDefs::ENSEMBL_SECONDARY_SPECIES  = 'arabidopsis_thaliana';
+
+  $SiteDefs::PRODUCTION_NAMES           = [];
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_cabsauvignon';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_carmenere';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_chardonnay'; 
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_merlot';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_flamepac';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_syldvit3351';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_concord10x';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_sylc12';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_zinfandel';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_vinifera';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_viniferapn40024'; 
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_corinthseedless';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_corinthseeded';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_cabfranc';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_nebbiolo';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_riesling';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_arizonica';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_rotundifolia';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_acerifolia';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_aestivalis';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_berlanderi';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_girdiana';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_malbecmagdeleine';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_malbecprunelard';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_monticola';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_mustangensis';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_riparia';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_rupestris';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_sylvs1';
+  #push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_tempranilloalbillo';
+  #push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_tempranillobenedicto';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'arabidopsis_thaliana';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'chlamydomonas_reinhardtii';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'sorghum_bicolor';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'zea_maysb73v4';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'zea_maysb73';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'selaginella_moellendorffii';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'drosophila_melanogaster';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'oryza_sativa';
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'solanum_lycopersicum';
+
 }
-
-$SiteDefs::ENSEMBL_TOOLS_LIST = [
-    'Blast'             => 'BLAST/BLAT',
-    #'VEP'               => 'Variant Effect Predictor',
-    #'FileChameleon'     => 'File Chameleon',
-    #'AssemblyConverter' => 'Assembly Converter',
-    #'IDMapper'          => 'ID History Converter',
-    #'AlleleFrequency'   => 'Allele Frequency Calculator',
-    #'VcftoPed'          => 'VCF to PED Converter',
-    #'DataSlicer'        => 'Data Slicer',
-    #'VariationPattern'  => 'Variation Pattern Finder',
-    #'LD'                => 'Linkage Disequilibrium Calculator',
-  ];
-
 
 1;

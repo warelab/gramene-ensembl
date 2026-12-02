@@ -1,6 +1,6 @@
 =head1 LICENSE
 
-Copyright [2009-2014] EMBL-European Bioinformatics Institute
+Copyright [2009-2022] EMBL-European Bioinformatics Institute
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ use strict;
 
 use EnsEMBL::Web::Document::HTML::HomeSearch;
 use EnsEMBL::Web::Document::HTML::Compara;
-use EnsEMBL::Web::DBSQL::ProductionAdaptor;
 use EnsEMBL::Web::Component::GenomicAlignments;
+use EnsEMBL::Web::Controller::SSI;
 
 use LWP::UserAgent;
 use JSON;
@@ -141,64 +141,40 @@ sub content {
   my $hub          = $self->hub;
   my $species_defs = $hub->species_defs;
   my $species      = $hub->species;
-  my $img_url      = $self->img_url;
-  my $common_name  = $species_defs->SPECIES_COMMON_NAME;
-  my $display_name = $species_defs->SPECIES_SCIENTIFIC_NAME;
   my $taxid        = $species_defs->TAXONOMY_ID;
-  my $sound        = $species_defs->SAMPLE_DATA->{'ENSEMBL_SOUND'};
-  my $provider_link;
+  my $img_url      = $self->img_url;
+  my $provider_link = '';
 
-  if ($species_defs->PROVIDER_NAME && ref $species_defs->PROVIDER_NAME eq 'ARRAY') {
-    my @providers;
-    push @providers, map { $hub->make_link_tag(text => $species_defs->PROVIDER_NAME->[$_], url => $species_defs->PROVIDER_URL->[$_]) } 0 .. scalar @{$species_defs->PROVIDER_NAME} - 1;
-
-    if (@providers) {
-      $provider_link = join ', ', @providers;
-      $provider_link .= ' | ';
-    }
-  }
-  elsif ($species_defs->PROVIDER_NAME) {
-    $provider_link = $hub->make_link_tag(text => $species_defs->PROVIDER_NAME, url => $species_defs->PROVIDER_URL) . " | ";
+  if ($species_defs->ASSEMBLY_PROVIDER_NAME) {
+    my ($name, $url) = ($species_defs->ASSEMBLY_PROVIDER_NAME, $species_defs->ASSEMBLY_PROVIDER_URL);
+    $name = [$name] unless ref $name eq 'ARRAY';
+    $url  = [$url]  unless ref $url  eq 'ARRAY';
+    my @providers = map { $hub->make_link_tag(text => $name->[$_], url => $url->[$_]) } 0 .. scalar @{$name} - 1;
+    $provider_link = join ', ', @providers if @providers;
   }
 
   my $html = '
     <div class="column-wrapper">  
       <div class="box-left">
-        <div class="species-badge">';
-
-  $html .= qq(<a class="species_lightbox _ht" href="${img_url}species/large/$species.png" title="Click to enlarge"><img src="${img_url}species/64/$species.png" alt="" title="$sound" /></a>) unless $self->is_bacteria;
-
-  if ($common_name =~ /\./) {
-    $html .= qq(<h1>$display_name</h1>);
-  } else {
-    $html .= qq(<h1>$common_name</h1><p>$display_name</p>);
-  }
-
-  $html .= '<p class="taxon-id">';
-  $html .= 'Data Source ' . $provider_link if $provider_link;
-  $html .= sprintf q{Taxonomy ID %s}, $hub->get_ExtURL_link("$taxid", 'UNIPROT_TAXONOMY', $taxid) if $taxid;
-  $html .= '</p>';
-  $html .= '</div>'; #species-badge
-
+        <div class="round-box tinted-box unbordered">
+        <h2>Search</h2>';
   $html .= EnsEMBL::Web::Document::HTML::HomeSearch->new($hub)->render;
-
+  $html .= '</div>';
   $html .= '</div>'; #box-left
-  $html .= '<div class="box-right">';
   
-  #if ($hub->species_defs->multidb->{'DATABASE_PRODUCTION'}{'NAME'} and my $whatsnew_text = $self->_whatsnew_text) {
-  #  $html .= '<div class="round-box info-box unbordered">' . $whatsnew_text . '</div>';
-  #} 
-   if (my $ack_text = $self->_other_text('acknowledgement', $species)) {
-    $html .= '<div class="plain-box round-box unbordered">' . $ack_text . '</div>';
+  $html .= '<div class="box-right">';
+  if (my $ack_text = $self->_fragment('acknowledgement', $species, 1)) {
+    $html .= '<div class="info-box embedded-box">'.$ack_text.'</div>';
   }
-
   $html .= '</div>'; # box-right
   $html .= '</div>'; # column-wrapper
-  
-  my $about_text = $self->_other_text('about', $species);
+
+  my $about_text = $self->_fragment('about', $species, 1);
   if ($about_text) {
     $html .= '<div class="column-wrapper"><div class="round-box tinted-box unbordered">'; 
     $html .= $about_text;
+    $html .= sprintf q{<p>Taxonomy ID %s</p>}, $hub->get_ExtURL_link("$taxid", 'UNIPROT_TAXONOMY', $taxid) if $taxid;
+    $html .= sprintf q{<p>Data source %s</p>}, $provider_link if $provider_link;
     $html .= qq(<p><a href="/$species/Info/Annotation/" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More information and statistics</a></p>);
     $html .= '</div></div>';
   }
@@ -207,32 +183,20 @@ sub content {
   
 
   push(@sections, $self->_assembly_text);
-# $html .= '<div class="box-left"><div class="round-box tinted-box unbordered">' . $self->_assembly_text . '</div></div>';
   push(@sections, $self->_genebuild_text) if $species_defs->SAMPLE_DATA->{GENE_PARAM};
- #$html .= '<div class="box-right"><div class="round-box tinted-box unbordered">' . $self->_genebuild_text . '</div></div>' if $species_defs->SAMPLE_DATA->{GENE_PARAM};
 
-# my @box_class = ('box-left', 'box-right');
-# my $side = 0;
-  
   if ($self->has_compara or $self->has_pan_compara) {
     push(@sections, $self->_compara_text);
- #  $html .= '<div class="' . $box_class[$side % 2] . '"><div class="round-box tinted-box unbordered">' . $self->_compara_text . '</div></div>';
- #  $side++;
   }
 
   push(@sections, $self->_variation_text);
- #$html .= '<div class="' . $box_class[$side % 2] . '"><div class="round-box tinted-box unbordered">' . $self->_variation_text . '</div></div>';
- #$side++;
 
   if ($hub->database('funcgen')) {
     push(@sections, $self->_funcgen_text);
-  # $html .= '<div class="' . $box_class[$side % 2] . '"><div class="round-box tinted-box unbordered">' . $self->_funcgen_text . '</div></div>';
-  # $side++;
   }
 
-  my $other_text = $self->_other_text('other', $species);
+  my $other_text = $self->_fragment('other', $species, 1);
   push(@sections, $other_text) if $other_text =~ /\w/;
- #$html .= '<div class="' . $box_class[$side % 2] . '"><div class="round-box tinted-box unbordered">' . $other_text . '</div></div>' if $other_text =~ /\w/;
   
   my @box_class = ('box-left', 'box-right');
   my $side = 0;
@@ -247,35 +211,17 @@ sub content {
   return $html;
 }
 
-sub _whatsnew_text {
-  my $self         = shift;
-  my $hub          = $self->hub;
-  my $species_defs = $hub->species_defs;
-  my $species      = $hub->species;
-  my $news_url     = $hub->url({'action' => 'WhatsNew'});
-
-  my $html = sprintf(qq(<h2><a href="%s" title="More release news"><img src="%s24/announcement.png" style="vertical-align:middle" alt="" /></a> What's New in %s release %s</h2>), $news_url, $self->img_url, $species_defs->SPECIES_COMMON_NAME, $species_defs->ENSEMBL_VERSION,);
-
-  if ($species_defs->multidb->{'DATABASE_PRODUCTION'}{'NAME'}) {
-    my $adaptor = EnsEMBL::Web::DBSQL::ProductionAdaptor->new($hub);
-    my $params  = {'release' => $species_defs->ENSEMBL_VERSION, 'species' => $species, 'limit' => 3};
-    my @changes = @{$adaptor->fetch_changelog($params)};
-
-    $html .= '<ul>';
-
-    foreach my $record (@changes) {
-      my $record_url = $news_url . '#change_' . $record->{'id'};
-      $html .= sprintf('<li><a href="%s" class="nodeco">%s</a></li>', $record_url, $record->{'title'});
-    }
-    $html .= '</ul>';
-  }
-
-  return $html;
-}
 
 sub _site_release {
   my $self = shift;
   return $self->hub->species_defs->SITE_RELEASE_VERSION;
+}
+
+sub pluralise {
+  my ($arg) = @_;
+
+  return $arg if $arg =~ s/([^aeiou])y$/$1ies/g;
+  return "${arg}s";
 }
 
 sub _assembly_text {
@@ -283,9 +229,10 @@ sub _assembly_text {
   my $hub              = $self->hub;
   my $species_defs     = $hub->species_defs;
   my $species          = $hub->species;
-  my $name             = $species_defs->SPECIES_COMMON_NAME;
+  my $name             = $species_defs->SPECIES_DISPLAY_NAME;
   my $img_url          = $self->img_url;
   my $sample_data      = $species_defs->SAMPLE_DATA;
+  my $prod_name        = $species_defs->SPECIES_PRODUCTION_NAME;
   my $ensembl_version  = $self->_site_release;
   my $current_assembly = $species_defs->ASSEMBLY_NAME;
   my $accession        = $species_defs->ASSEMBLY_ACCESSION;
@@ -326,11 +273,11 @@ sub _assembly_text {
   # Link to FTP site
   if ($species_defs->ENSEMBL_FTP_URL) {
     my $ftp_url;
-    if ($species_defs->SPECIES_DATASET ne $species) {
-      $ftp_url = sprintf '%s/release-%s/fasta/%s_collection/%s/dna/', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, lc $species_defs->SPECIES_DATASET, lc $species;
+    if ($species_defs->SPECIES_DATASET && $species_defs->SPECIES_DATASET ne $species) {
+      $ftp_url = sprintf '%s/release-%s/fasta/%s_collection/%s/dna/', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, lc $species_defs->SPECIES_DATASET, $prod_name;
     }
     else {
-      $ftp_url = sprintf '%s/release-%s/fasta/%s/dna/', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, lc $species;
+      $ftp_url = sprintf '%s/release-%s/fasta/%s/dna/', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, $prod_name;
     }
     $html .= qq(<p><a href="$ftp_url" class="nodeco"><img src="${img_url}24/download.png" alt="" class="homepage-link" />Download DNA sequence</a> (FASTA)</p>);
   }
@@ -341,43 +288,23 @@ sub _assembly_text {
   }
   
   $html .= sprintf '<p><a href="%s" class="modal_link nodeco" rel="modal_user_data">%sDisplay your data in %s</a></p>',
-    $hub->url({ type => 'UserData', action => 'SelectFile', __clear => 1 }), qq|<img src="${img_url}24/page-user.png" class="homepage-link" />|, $species_defs->ENSEMBL_SITETYPE;
+    $hub->url({ type => 'UserData', action => 'SelectFile', __clear => 1 }), qq|<img src="${img_url}24/page-user.png" class="homepage-link" />|, $species_defs->ENSEMBL_SITENAME;
 
-#EG no old assemblies
- ## PREVIOUS ASSEMBLIES
- #my @old_archives;
- #
- ## Insert dropdown list of old assemblies
- #foreach my $release (reverse sort keys %archive) {
- #  next if $release == $ensembl_version;
- #  next if $assemblies{$release} eq $previous;
+  my $strains = $species_defs->ALL_STRAINS;
 
- #  push @old_archives, {
- #    url      => sprintf('http://%s.archive.ensembl.org/%s/', lc $archive{$release},           $species),
- #    assembly => "$assemblies{$release}",
- #    release  => (sprintf '(%s release %s)',                  $species_defs->ENSEMBL_SITETYPE, $release),
- #  };
+  ## Insert link to strains page 
+  if ($strains) {
+    my $strain_text = pluralise($species_defs->STRAIN_TYPE);
+    $html .= sprintf '<h3 class="light top-margin">Other %s</h3><p>This species has data on %s additional %s. <a href="%s">View list of %s</a></p>',
+                            $strain_text,
+                            scalar @$strains,
+                            $strain_text,
+                            $hub->url({'action' => ucfirst $strain_text}),
+                            $strain_text,
+  }
 
- #  $previous = $assemblies{$release};
- #}
-
- ## Combine archives and pre
- #my $other_assemblies;
- #if (@old_archives) {
- #  $other_assemblies .= join '', map qq(<li><a href="$_->{'url'}" class="nodeco">$_->{'assembly'}</a> $_->{'release'}</li>), @old_archives;
- #}
-
- #my $pre_species = $species_defs->get_config('MULTI', 'PRE_SPECIES');
- #if ($pre_species->{$species}) {
- #  $other_assemblies .= sprintf('<li><a href="http://pre.ensembl.org/%s/" class="nodeco">%s</a> (Ensembl pre)</li>', $species, $pre_species->{$species}[1]);
- #}
-
- #if ($other_assemblies) {
- #  $html .= qq(
- #    <h3 style="color:#808080;padding-top:8px">Other assemblies</h3>
- #    <ul>$other_assemblies</ul>
- #  );
- #}
+  ## BIOSCHEMAS MARKUP
+  $html .= $self->include_bioschema_datasets; 
 
   return $html;
 }
@@ -387,6 +314,7 @@ sub _genebuild_text {
   my $hub             = $self->hub;
   my $species_defs    = $hub->species_defs;
   my $species         = $hub->species;
+  my $prod_name        = $species_defs->SPECIES_PRODUCTION_NAME;
   my $img_url         = $self->img_url;
   my $sample_data     = $species_defs->SAMPLE_DATA;
   my $ensembl_version = $self->_site_release;
@@ -410,13 +338,20 @@ sub _genebuild_text {
 
   if ($species_defs->ENSEMBL_FTP_URL) {
     my $dataset = $species_defs->SPECIES_DATASET;
-    my $fasta_url = $hub->get_ExtURL('SPECIES_FTP_URL',{GENOMIC_UNIT=>$species_defs->GENOMIC_UNIT,VERSION=>$ensembl_version, FORMAT=>'fasta', SPECIES=> ($dataset ne $species) ? lc($dataset) . "_collection/" . lc $species : lc $species},{class=>'nodeco'});
-    my $gff3_url  = $hub->get_ExtURL('SPECIES_FTP_URL',{GENOMIC_UNIT=>$species_defs->GENOMIC_UNIT,VERSION=>$ensembl_version, FORMAT=>'gff3', SPECIES=> ($dataset ne $species) ? lc($dataset) . "_collection/" . lc $species : lc $species},{class=>'nodeco'});
+#DEBUG weix version=4, GENOMIC_UNIT = plantsxxx
+    my $fasta_url = sprintf('%s/release-%s/fasta/%s', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, $prod_name );
+
+#$hub->get_ExtURL('SPECIES_FTP_URL',{GENOMIC_UNIT=>'',VERSION=>$ensembl_version, FORMAT=>'fasta', SPECIES=> ($dataset && $dataset ne $species) ? lc($dataset) . "_collection/" . $prod_name : $prod_name},{class=>'nodeco'});
+
+#DEBUG weix fasta_url = https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-4/fasta/vitis_viniferapn40024
+
+    my $gff3_url  = sprintf('%s/release-%s/gff3/%s', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, $prod_name );
+# $hub->get_ExtURL('SPECIES_FTP_URL',{GENOMIC_UNIT=>$species_defs->GENOMIC_UNIT,VERSION=>$ensembl_version, FORMAT=>'gff3', SPECIES=> ($dataset && $dataset ne $species) ? lc($dataset) . "_collection/" . $prod_name : $prod_name},{class=>'nodeco'});
     $html .= qq[<p><img src="${img_url}24/download.png" alt="" class="homepage-link" />Download genes, cDNAs, ncRNA, proteins - <span class="center"><a href="$fasta_url" class="nodeco">FASTA</a> - <a href="$gff3_url" class="nodeco">GFF3</a></span></p>];
   }
   
-  my $im_url = $hub->url({'type' => 'Tools', 'action' => 'IDMapper'});
-  $html .= qq(<p><a href="$im_url" class="nodeco"><img src="${img_url}24/tool.png" class="homepage-link" />Update your old Ensembl IDs</a></p>);
+  #my $im_url = $hub->url({'type' => 'Tools', 'action' => 'IDMapper'});
+  #$html .= qq(<p><a href="$im_url" class="nodeco"><img src="${img_url}24/tool.png" class="homepage-link" />Update your old Ensembl IDs</a></p>);
 
   if ($has_vega) {
     $html .= qq(
@@ -460,7 +395,7 @@ sub _compara_text {
   #
 
   # EG pan tree
-  $tree_url = $species_defs->species_path . '/Gene/Compara_Tree/pan_compara?g=' . $sample_data->{'GENE_PARAM'};
+  $tree_url = $species_defs->species_path . '/Gene/PanComparaTree?g=' . $sample_data->{'GENE_PARAM'};
   if ($self->has_pan_compara('GeneTree')) {
     $html .=
       $self->is_bacteria
@@ -498,14 +433,14 @@ sub _compara_text {
   else {
     $html .= '<p><strong>What can I find?</strong>  Homologues, gene trees, and whole genome alignments across multiple species.</p>';
   }
-  $html .= qq(<p><a href="http://plants.ensembl.org/info/genome/compara/index.html" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about comparative analyses</a></p>);
-  $html .= qq(<p><a href="/prot_tree_stats.html" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />Phylogenetic overview of gene families</a></p>);
+  $html .= qq(<p><a href="/info/genome/compara/" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about comparative analyses</a></p>);
+  $html .= qq(<p><a href="/info/genome/compara/prot_tree_stats.html" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />Phylogenetic overview of gene families</a></p>);
 
-  if ($species_defs->ENSEMBL_FTP_URL) {
-    my $ftp_url = sprintf '%s/release-%s/emf/ensembl-compara/', $species_defs->ENSEMBL_FTP_URL, $ensembl_version;
-    $html .= qq(<p><a href="$ftp_url" class="nodeco"><img src="${img_url}24/download.png" alt="" class="homepage-link" />Download alignments</a> (EMF)</p>) 
-      unless $self->is_bacteria;
-  }
+ # if ($species_defs->ENSEMBL_FTP_URL) {
+ #   my $ftp_url = sprintf '%s/release-%s/emf/ensembl-compara/', $species_defs->ENSEMBL_FTP_URL, $ensembl_version;
+ #   $html .= qq(<p><a href="$ftp_url" class="nodeco"><img src="${img_url}24/download.png" alt="" class="homepage-link" />Download alignments</a> (EMF)</p>) 
+ #     unless $self->is_bacteria;
+ # }
 
   $html .= $compara_table;
 
@@ -521,6 +456,7 @@ sub _variation_text {
   my $sample_data  = $species_defs->SAMPLE_DATA;
   my $ensembl_version = $species_defs->SITE_RELEASE_VERSION;
   my $display_name    = $species_defs->SPECIES_SCIENTIFIC_NAME;
+  my $prod_name    = $species_defs->SPECIES_PRODUCTION_NAME;
   my $html;
 
   if ($hub->database('variation')) {
@@ -557,19 +493,23 @@ sub _variation_text {
     }
     $html .= '.</p>';
 
-    if ($self->_other_text('variation', $species)) {
+    if ($self->_fragment('variation', $species)) {
       $html .= qq(<p><a href="/$species/Info/Annotation#variation" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about variation in $display_name</a></p>);
     }
 
     my $site = $species_defs->ENSEMBL_SITETYPE;
-    $html .= qq(<p><a href="http://ensemblgenomes.org/info/data/variation" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about variation in $site</a></p>);
+    $html .= qq(<p><a href="/info/genome/variation/" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about variation in $site</a></p>);
 
-    if ($species_defs->ENSEMBL_FTP_URL) {
+    ## Is this species VCF-driven?
+    my $meta_info = $species_defs->databases->{'DATABASE_VARIATION'}{'meta_info'}->{1};
+    my $vcf_only  = $meta_info && $meta_info->{'variation_source.database'}->[0] eq '0';
+
+    if ($species_defs->ENSEMBL_FTP_URL && !$vcf_only) {
       my @links;
-      foreach my $format (qw/gvf vcf/){
-        push(@links, sprintf('<a href="%s/release-%s/%s/%s/" class="nodeco _ht" title="Download (via FTP) all <em>%s</em> variants in %s format">%s</a>', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, $format, lc $species, $display_name, uc $format,uc $format));
+      foreach my $format (qw/vcf/){ #remove gvf
+        push(@links, sprintf('<a href="%s/release-%s/variation/%s/%s/" class="nodeco _ht" title="Download (via FTP) all <em>%s</em> variants in %s format">%s</a>', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, $format, $prod_name, $display_name, uc $format,uc $format));
       }
-      push(@links, sprintf('<a href="%s/release-%s/vep/%s_vep_%s_%s.tar.gz" class="nodeco _ht" title="Download (via FTP) all <em>%s</em> variants in VEP format">VEP</a>', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, lc $species, $ensembl_version, $species_defs->ASSEMBLY_NAME, $display_name));
+      push(@links, sprintf('<a href="%s/release-%s/variation/vep" class="nodeco _ht" title="Download (via FTP) Loss of Function <em>%s</em> variants in table format">VEP</a>', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, $prod_name ));
       my $links = join(" - ", @links);
       $html .= qq[<p><img src="${img_url}24/download.png" alt="" class="homepage-link" />Download all variants - $links</p>];
     }
@@ -594,6 +534,7 @@ sub _funcgen_text {
   my $hub             = $self->hub;
   my $species_defs    = $hub->species_defs;
   my $species         = $hub->species;
+  my $prod_name       = $species_defs->SPECIES_PRODUCTION_NAME;
   my $img_url         = $self->img_url;
   my $sample_data     = $species_defs->SAMPLE_DATA;
   my $ensembl_version = $species_defs->ENSEMBL_VERSION;
@@ -612,14 +553,14 @@ sub _funcgen_text {
 
     # EG add a link to about_[spp]#regulation
     my $display_name = $species_defs->SPECIES_SCIENTIFIC_NAME;
-    if ($self->_other_text('regulation', $species)) {
+    if ($self->_fragment('regulation', $species)) {
       $html .= qq(<p><a href="/$species/Info/Annotation#regulation" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about regulation in $display_name</a></p>);
     }
 
     $html .= qq(<p><a href="/info/docs/funcgen/" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about the $site regulatory build</a> and <a href="/info/docs/microarray_probe_set_mapping.html" class="nodeco">microarray annotation</a></p>);
 
     if ($species_defs->ENSEMBL_FTP_URL) {
-      my $ftp_url = sprintf '%s/release-%s/regulation/%s/', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, lc $species;
+      my $ftp_url = sprintf '%s/release-%s/regulation/%s/', $species_defs->ENSEMBL_FTP_URL, $ensembl_version, $prod_name;
       $html .= qq(<p><a href="$ftp_url" class="nodeco"><img src="${img_url}24/download.png" alt="" class="homepage-link" />Download all regulatory features</a> (GFF)</p>);
     }
   }
@@ -628,10 +569,10 @@ sub _funcgen_text {
 
     # EG add a link to about_[spp]#regulation
     my $display_name = $species_defs->SPECIES_SCIENTIFIC_NAME;
-    if ($self->_other_text('regulation', $species)) {
+    if ($self->_fragment('regulation', $species)) {
       $html .= qq(<p><a href="/$species/Info/Annotation#regulation" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about regulation in $display_name</a></p>);
     }
-    $html .= qq(<p><a href="http://ensemblgenomes.org/info/data/microarray_mapping" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about the $site microarray annotation strategy</a></p>);
+    $html .= qq(<p><a href="/info/genome/dna_align/microarray_mapping.html" class="nodeco"><img src="${img_url}24/info.png" alt="" class="homepage-link" />More about the $site microarray annotation strategy</a></p>);
 
   }
 
@@ -640,22 +581,20 @@ sub _funcgen_text {
 
 # EG
 
-=head2 _other_text
+=head2 _fragment
 
   Arg[1] : tag name to seek
   Arg[2] : species internal name e.g. Caenorhabditis_elegans
-  Return : text from htdocs/ssi/species/about_[species].html bounded by the string: <!-- {tag} -->
+  Arg[3] : whether to return file content or file existence
+  Return : HTML fragment or Boolean 
 
 =cut
 
-sub _other_text {
-  my ($self, $tag, $species) = @_;
-  my $file = "/ssi/species/about_${species}.html";
-  my $content = EnsEMBL::Web::Controller::SSI::template_INCLUDE($self, $file);
-  my ($other_text) = $content =~ /^.*?<!--\s*\{$tag\}\s*-->(.*)<!--\s*\{$tag\}\s*-->.*$/ms;
-  #ENSEMBL-2535 strip subs
-  $other_text =~ s/(\{\{sub_[^\}]*\}\})//mg;
-  return $other_text;
+sub _fragment {
+  my ($self, $tag, $species, $flag) = @_;
+  my $ext = $tag eq 'acknowledgement' ? 'html' : 'md';
+  my $file = sprintf '/ssi/species/%s_%s.%s', $species, $tag, $ext;
+  return $flag ? EnsEMBL::Web::Controller::SSI::template_INCLUDE($self, $file, 1) : -e $file;
 }
 
 =head2 _has_compara

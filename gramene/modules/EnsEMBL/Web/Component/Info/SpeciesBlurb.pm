@@ -55,6 +55,7 @@ sub content {
     <div class="column-padding no-left-margin">
       <img src="/i/species/48/$species.png" class="species-img float-left" alt="" />
       <h1 style="margin-bottom:0">$common_name Assembly and Gene Annotation</h1>
+	<h3><a href="/$species/Info/Index?db=core/">Genome navigation entry</a></h3>
     </div>
   </div>
 </div>

@@ -65,7 +65,7 @@ sub links {
   push @links, 'help',          '<a class="constant" href="/info/website/index.html">Help</a>';
 #  push @links, 'docs',          '<a class="constant" href="http://www.ensemblgenomes.org/info">Documentation</a>';
   push @links, 'feedback',      '<a class="constant" href="http://vitis.gramene.org/feedback">Feedback</a>';
-push @links, 'search',      '<a class="constant" href="http://vitis.gramene.org/">Gramene Search</a>';
+push @links, 'search',      '<a class="constant" href="https://vitis-ensembl.gramene.org/index.html">Genome Browser</a>';
 # test upload link
 # UserData/SelectFile?db=core
 	
