@@ -11,10 +11,10 @@ sub update_conf {
 
   $SiteDefs::ENSEMBL_MAX_PROCESS_SIZE     = 2000000; 
   $SiteDefs::ENSEMBL_BASE_URL     = $SiteDefs::ENSEMBL_SERVERNAME;
-  $SiteDefs::SITE_RELEASE_VERSION = 4; 
+  $SiteDefs::SITE_RELEASE_VERSION = 5; 
   $SiteDefs::SITE_RELEASE_VERSION_EG = 32;
   #$SiteDefs::ENSEMBL_VERSION = 65;
-  $SiteDefs::SITE_RELEASE_DATE    = 'Feb 2024';  #'Dec 2017';
+  $SiteDefs::SITE_RELEASE_DATE    = 'Dec 2026';  #'Dec 2017';
   $SiteDefs::SITE_NAME            = 'GrameneVits';
   $SiteDefs::ENSEMBL_SITETYPE           = 'Ensembl Plants'; #cannot be anyother name, this is a controled term used by division in metadata database
   $SiteDefs::PE_URL             = 'https://plants.ensembl.org';
@@ -158,6 +158,7 @@ $SiteDefs::ENSEMBL_VEP_SCRIPT_DEFAULT_OPTIONS = {                               
   push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_zinfandel';
   push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_vinifera';
   push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_viniferapn40024'; 
+  push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_viniferat2t';
   push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_corinthseedless';
   push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_corinthseeded';
   push @{$SiteDefs::PRODUCTION_NAMES}, 'vitis_cabfranc';
