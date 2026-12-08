@@ -1,0 +1,104 @@
+/* Gramene: MAIN_V_DARK is set to white in this site's colour scheme so the
+   masthead is white (see 02_page_template.css). Core Ensembl and plugin styles
+   also use MAIN_V_DARK for text, hover/selected backgrounds and borders, which
+   then become white-on-white. Put back the Ensembl Plants dark green (#407253)
+   everywhere except the masthead and its drop-downs, where white is intended.
+   Selectors are prefixed with "body" so they win over the originals whatever
+   the file order. Source of each original rule is noted. */
+
+/* CSS variable used by the AlphaFold widget (widgets/95_AFDB.css) */
+:root { --main-v-dark: #407253; }
+
+/* ---- Text and link colours ---------------------------------------------- */
+
+/* Track counts, e.g. "(2/4)", in the configuration menu (40_modal.css) */
+body .modal_content .modal_nav ul.local_context li .count,
+body .modal_content .modal_nav ul.local_context li.active li .count { color: #407253; }
+/* keep the count on the selected (dark green) item white */
+body .modal_content .modal_nav ul.local_context li.active > .count  { color: [[WHITE]]; }
+
+/* Control panel menu links (41_modal_context.css) */
+body .cp_nav ul.local_context a                                     { color: #407253; }
+
+/* Section headings in the track configuration form (90_configurator.css) */
+body form.export div.view_config h2,
+body form.configuration.multi div.config h2                         { color: #407253; }
+
+/* Tree lists (22_dynamic_content.css) */
+body ul.tree a                                                      { color: #407253; }
+
+/* Links in popup menus (45_popups.css) */
+body .zmenu_holder .zmenu tr.bg1 a,
+body .zmenu_holder .zmenu tr.bg2 a                                  { color: #407253; }
+
+/* Search results and pagination (eg-web-common EG_91_pagination_and_search.css) */
+body div.hit a.name,
+body div.paginate a                                                 { color: #407253; }
+body div.paginate a:hover,
+body div.paginate a:active                                          { color: [[WHITE]]; border-color: #407253; }
+body div.paginate a.next:hover,
+body div.paginate a.prev:hover                                      { border-color: #407253; }
+
+/* ---- Hover / selected backgrounds (white text on top) -------------------- */
+
+/* Left-hand tool buttons: "Configure this page", "Export data", ... (41_tool_buttons.css) */
+body .tool_buttons a.pulse,
+body .tool_buttons a:hover,
+body .tool_buttons .togglebutton:hover                              { background-color: #407253; color: [[WHITE]]; }
+
+/* Form and navigation buttons (30_forms.css, 24_location_markup.css, 31_taxon_selector.css) */
+body input.fbutton:active,
+body input.fbutton:hover,
+body div.taxon_selector .ss-buttons button#ss-submit.active:hover   { background-color: #407253; }
+body .navbar a.go-button:hover                                      { background-color: #407253; box-shadow: 0 0 0 1px #407253; }
+
+/* Buttons inside dialogs and the species selector (40_modal.css) */
+body .modal_content p.modal_a a                                     { background-color: #407253; border-color: #407253; }
+body .modal_content .cloud_multi_selector_list li:hover,
+body .modal_content .cloud_multi_selector_list li.partial:hover     { background: #407253; }
+
+/* Image toolbar and track label pins (81_images_dynamic.css) */
+body div.image_toolbar a:hover,
+body div.image_toolbar a.selected,
+body div.image_toolbar div.scroll-switch div.selected,
+body div.image_toolbar div.scroll-switch div:hover                  { background-color: #407253; }
+body .hover_label p.header.on span.hl-pin                           { background-color: #407253; border-color: #407253; }
+
+/* Popup menu location icons (45_popups.css) */
+body .zmenu .loc-icon-a:hover .loc-icon,
+body .zmenu .loc-icon:hover                                         { background-color: #407253; border-color: #407253; }
+
+/* Tables: page numbers, filters, column toggles (85_spreadsheet_table.css) */
+body .dataTables_paginate .paginate_active                          { background-color: #407253; color: [[WHITE]]; }
+body .col_toggle .toggle                                            { border-color: #407253; }
+body .newtable_filter li .b:hover,
+body .newtable_filter li.t.more .b:hover                            { background-color: #407253; }
+body .newtable_filtertype_class .bakery li:active,
+body .newtable_filter .tail li.apply:active                         { background: linear-gradient(to top, [[MAIN_DARK]], #407253), [[MAIN_DARK]]; }
+
+/* Track hub matrix configuration (91_config_matrix.css) */
+body table.config_matrix td.on,
+body div.matrix_key .key .on                                        { background-color: #407253; color: [[WHITE]]; }
+body .large-breadcrumbs ul li.active a,
+body .large-breadcrumbs ul li a:hover                               { background: #407253; }
+body .large-breadcrumbs ul li.active a:after                        { border-left-color: #407253; }
+body .large-breadcrumbs ul li a:hover:after                         { border-left-color: #407253 !important; }
+body div.alphabet-div.active                                        { background-color: #407253; color: [[WHITE]]; }
+
+/* Messages and survey box with white text (22_dynamic_content.css, 99_misc_components.css) */
+body div.cookie-message,
+body div.tmp-message,
+body .survey-box                                                    { background-color: #407253; }
+
+/* Tools results table buttons (tools 61_panels.css) and account buttons (users 10_accounts.css) */
+body div.in-table-button a:hover                                    { background-color: #407253; }
+body p.accounts-button a:hover                                      { background-color: #407253; color: [[WHITE]]; }
+
+/* Protein structure viewer buttons (widgets 95_PDB.css) */
+body .viewer_btn:hover                                              { background-color: #407253 !important; color: [[WHITE]]; }
+
+/* Genoverse scrollable region view (genoverse ensembl.css, genoverse.css) */
+body .canvas .genoverse_controls div.button:hover,
+body .canvas .genoverse_controls div.selected,
+body .gv-canvas-container .gv-message-container:hover               { background-color: #407253; }
+body .image_toolbar .genoverse_switch:hover                         { background-color: #407253; border-color: #407253; }

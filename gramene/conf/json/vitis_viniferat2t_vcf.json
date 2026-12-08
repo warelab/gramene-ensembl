@@ -1,0 +1,19 @@
+{
+    "collections": [
+        {
+            "id": "EVA_R9",
+            "species": "vitis_viniferat2t",
+            "assembly": "ASM3070453v1",
+            "type": "local",
+            "filename_template": "/eva/vitis_viniferat2t/ASM3070453v1/29760_GCA_030704535.1_current_ids.vcf.gz",
+            "use_seq_region_synonyms": 1,
+            "use_as_source": 1,
+            "chromosomes": [
+                "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+                "11", "12", "13", "14", "15", "16", "17", "18", "19"
+            ],
+            "strict_name_match": 0,
+            "sample_prefix": "Ecotype ID: "
+        }
+    ]
+}
