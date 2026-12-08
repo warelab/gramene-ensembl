@@ -16,12 +16,12 @@ taxonTreeData = [
                   "key" : "Chlamydomonas_reinhardtii"
                },
                {
-                  "title" : "Tracheophyta (34)",
+                  "title" : "Tracheophyta (35)",
                   "children" : [
                      {
                         "isFolder" : true,
                         "key" : "Magnoliophyta",
-                        "title" : "Magnoliophyta (33)",
+                        "title" : "Magnoliophyta (34)",
                         "children" : [
                            {
                               "children" : [
@@ -185,6 +185,10 @@ taxonTreeData = [
                                                 "title" : "Vitis vinifera ssp. vinifera PN40024 v4"
                                              },
                                              {
+                                                "key" : "Vitis_viniferat2t",
+                                                "title" : "Vitis vinifera T2T"
+                                             },
+                                             {
                                                 "title" : "Vitis vinifera ssp. vinifera Zinfandel clone FPS03",
                                                 "key" : "Vitis_zinfandel"
                                              },
@@ -197,17 +201,17 @@ taxonTreeData = [
                                                 "key" : "Vitis_malbecprunelard"
                                              }
                                           ],
-                                          "title" : "Vitis (28)",
+                                          "title" : "Vitis (29)",
                                           "key" : "Vitis",
                                           "isFolder" : true
                                        }
                                     ],
-                                    "title" : "rosids (29)",
+                                    "title" : "rosids (30)",
                                     "isFolder" : true,
                                     "key" : "rosids"
                                  }
                               ],
-                              "title" : "core eudicotyledons (30)",
+                              "title" : "core eudicotyledons (31)",
                               "isFolder" : true,
                               "key" : "core eudicotyledons"
                            }
@@ -222,10 +226,10 @@ taxonTreeData = [
                   "isFolder" : true
                }
             ],
-            "title" : "Viridiplantae (35)"
+            "title" : "Viridiplantae (36)"
          }
       ],
-      "title" : "Eukaryota (36)"
+      "title" : "Eukaryota (37)"
    }
 ]
 ;
