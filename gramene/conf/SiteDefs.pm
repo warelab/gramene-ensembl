@@ -13,6 +13,10 @@ sub update_conf {
   $SiteDefs::ENSEMBL_BASE_URL     = $SiteDefs::ENSEMBL_SERVERNAME;
   $SiteDefs::SITE_RELEASE_VERSION = 5; 
   $SiteDefs::SITE_RELEASE_VERSION_EG = 32;
+  # metadata DB (ensembl_metadata_subsite108) data_release used by species.html etc.;
+  # needed because version 5 is shared with the maize release 56. See
+  # modules/EnsEMBL/Web/DBSQL/MetaDataAdaptor.pm
+  $SiteDefs::SITE_METADATA_RELEASE_ID = 59;
   #$SiteDefs::ENSEMBL_VERSION = 65;
   $SiteDefs::SITE_RELEASE_DATE    = 'Dec 2026';  #'Dec 2017';
   $SiteDefs::SITE_NAME            = 'GrameneVits';
