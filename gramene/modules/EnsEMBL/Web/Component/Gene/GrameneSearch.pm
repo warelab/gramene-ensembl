@@ -45,7 +45,7 @@ sub content {
   my $alt_genes     = $self->get_matches('alternative_genes', 'Alternative Genes', 'ALT_GENE', 'show_version'); #gets all xrefs, sorts them and stores them on the object. Returns HTML only for ALT_GENES
   my @RefSeqMatches = @{$gene->get_all_Attributes('refseq_compare')};
   my $display_xref  = $gene->display_xref;
-  my ($link_url)    = $display_xref ? $self->get_gene_display_link($gene, $display_xref) : ();
+  #my ($link_url)    = $display_xref ? $self->get_gene_display_link($gene, $display_xref) : ();
 
   my $gene_stable_id = $gene->stable_id;
   #my $sbase_link = '<a href="https://oryza.gramene.org/?idList=' . $gene_stable_id . '"><strong>OryzaGramene Genes search</strong></a>';
@@ -56,7 +56,7 @@ sub content {
 
   my $grm_server = $species_defs->GRM_SERVERNAME;
   #my $html = '<img alt="GrameneSearchExample" src="/i/48/grmsearch.png" width="150" hight="150">';
-  my $html .= '<br><p><a href="https://'.$grm_server. '/genes?idList=' . $gene_stable_id . '">' . $gene_stable_id . '</a></p>';
+  my $html .= '<br><p><a href="https://'.$grm_server. '/?idList=' . $gene_stable_id . '">' . $gene_stable_id . '</a></p>';
 
 
   return $html;

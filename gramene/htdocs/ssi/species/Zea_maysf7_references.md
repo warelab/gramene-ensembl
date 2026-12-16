@@ -1,0 +1,2 @@
+### References
+Haberer, G., Kamal, N., Bauer, E., Gundlach, H., Fischer, I., Seidel, M. A., Spannagl, M., Marcon, C., Ruban, A., Urbany, C., Nemri, A., Hochholdinger, F., Ouzunova, M., Houben, A., Schön, C.-C., & Mayer, K. F. X. (2020). “European Maize Genomes Highlight Intraspecies Variation in Repeat and Gene Content.” _Nature Genetics_ 52 (9): 950–57. DOI: https://dx.doi.org/10.1038/s41588-020-0671-9.

@@ -27,7 +27,7 @@ use base qw(EnsEMBL::Web::Document::Element);
 sub content {
   my $species_defs = shift->species_defs;
   my $sister_sites = qq(
-			<p><a href="https://maize-pangenome.gramene.org">Maize Browser</a></p>
+			<p><a href="https://sorghumbase.org">Sorghum Browser</a></p>
                         <p><a href="https://vitis.gramene.org">Grapevine Browser</a></p>
                         <p><a href="https://oge.gramene.org">Oryza Browser</a></p>
                        );
@@ -38,7 +38,7 @@ sub content {
                 <!--<h3>About Us</h3>-->
                 <!--<p><a href="http://www.sorghumbase.org/">About us</a></p>-->
                 <!--<p><a href="http://dev.sorghumbase.org/feedback">Contact us</a></p>-->
-                <!--<p><a href="http://www.sorghumbase.org/cite">Citing Sorghumbase</a></p>-->
+                <!--<p><a href="http://www.sorghumbase.org/cite">Citing GrameneMaize</a></p>-->
                 <!--<p><a href="http://www.ebi.ac.uk/about/privacy">Privacy policy</a></p>-->
                 <!--<p><a href="http://www.ensemblgenomes.org/info/about/cookies">Cookies</a></p>-->
                 <!--<p><a href="http://www.ebi.ac.uk/Information/termsofuse.html">EMBL-EBI Terms of use</a></p>-->

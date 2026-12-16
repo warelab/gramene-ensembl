@@ -1,0 +1,2 @@
+### References
+Springer, N. M., Anderson, S. N., Andorf, C. M., Ahern, K. R., Bai, F., Barad, O., Barbazuk, W. B., Bass, H. W., Baruch, K., Ben-Zvi, G., Buckler, E. S., Bukowski, R., Campbell, M. S., Cannon, E. K. S., Chomet, P., Dawe, R. K., Davenport, R., Dooner, H. K., Du, L. H., … Brutnell, T. P. (2018). “The Maize W22 Genome Provides a Foundation for Functional Genomics and Transposon Biology.” Nature Genetics 50 (9): 1282–88. DOI: https://dx.doi.org/10.1038/s41588-018-0158-0.

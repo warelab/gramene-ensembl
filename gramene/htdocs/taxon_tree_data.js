@@ -1,348 +1,321 @@
 taxonTreeData = [
    {
-      "title" : "Dicots (3)",
       "children" : [
          {
-            "isFolder" : true,
-            "key" : "Brassicaceae",
-            "title" : "Brassicaceae (1)",
-            "children" : [
-               {
-                  "key" : "Arabidopsis_thaliana",
-                  "title" : "Arabidopsis thaliana"
-               }
-            ]
+            "title" : "Drosophila melanogaster",
+            "key" : "Drosophila_melanogaster"
          },
          {
-            "title" : "Populus trichocarpa",
-            "key" : "Populus_trichocarpa"
-         },
-         {
-            "key" : "Vitis_vinifera",
-            "title" : "Vitis vinifera"
-         }
-      ],
-      "key" : "Dicots",
-      "isFolder" : true
-   },
-   {
-      "isFolder" : true,
-      "key" : "Monocots",
-      "children" : [
-         {
-            "key" : "Grasses",
             "isFolder" : true,
+            "title" : "Viridiplantae (61)",
             "children" : [
                {
-                  "isFolder" : true,
-                  "key" : "Rices",
-                  "children" : [
-                     {
-                        "title" : "Oryza sativa Japonica Nipponbare",
-                        "key" : "Oryza_sativa"
-                     }
-                  ],
-                  "title" : "Rices (1)"
+                  "title" : "Chlamydomonas reinhardtii",
+                  "key" : "Chlamydomonas_reinhardtii"
                },
                {
+                  "isFolder" : true,
                   "children" : [
                      {
-                        "title" : "Sorghum BTx623 v5",
-                        "key" : "Sorghum_bicolorv5"
-                     },
-                     {
-                        "key" : "Sorghum_is19953",
-                        "title" : "Sorghum bicolor ssp. bicolor (margaritiferum) IS19953"
-                     },
-                     {
-                        "key" : "Sorghum_bicolor",
-                        "title" : "Sorghum bicolor ssp. bicolor BTx623"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor IS12661",
-                        "key" : "Sorghum_is12661"
-                     },
-                     {
-                        "key" : "Sorghum_is36143",
-                        "title" : "Sorghum bicolor ssp. bicolor IS3614-3"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor IS8525",
-                        "key" : "Sorghum_is8525"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor IS929",
-                        "key" : "Sorghum_is929"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor Ji2731",
-                        "key" : "Sorghum_ji2731"
-                     },
-                     {
-                        "key" : "Sorghum_pi543243ph256",
-                        "title" : "Sorghum bicolor ssp. bicolor PI543243_PH256"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI543246_PHB279",
-                        "key" : "Sorghum_pi543246phb279"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI543247_PHB349",
-                        "key" : "Sorghum_pi543247phb349"
-                     },
-                     {
-                        "key" : "Sorghum_pi544069ph352",
-                        "title" : "Sorghum bicolor ssp. bicolor PI544069_PH352"
-                     },
-                     {
-                        "key" : "Sorghum_pi554646ph288",
-                        "title" : "Sorghum bicolor ssp. bicolor PI554646_PH288"
-                     },
-                     {
-                        "key" : "Sorghum_pi554647ph355",
-                        "title" : "Sorghum bicolor ssp. bicolor PI554647_PH355"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI554648_PH356",
-                        "key" : "Sorghum_pi554648ph356"
-                     },
-                     {
-                        "key" : "Sorghum_pi554649ph410",
-                        "title" : "Sorghum bicolor ssp. bicolor PI554649_PH410"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI554650_PH449",
-                        "key" : "Sorghum_pi554650ph449"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI554652_PHB429",
-                        "key" : "Sorghum_pi554652phb429"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI554654_PHB432",
-                        "key" : "Sorghum_pi554654phb432"
-                     },
-                     {
-                        "key" : "Sorghum_pi555457phb331",
-                        "title" : "Sorghum bicolor ssp. bicolor PI555457_PHB331"
-                     },
-                     {
-                        "key" : "Sorghum_pi561926r160",
-                        "title" : "Sorghum bicolor ssp. bicolor PI561926_R160"
-                     },
-                     {
-                        "key" : "Sorghum_pi562621ph538",
-                        "title" : "Sorghum bicolor ssp. bicolor PI562621_PH538"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI562622_PHB122",
-                        "key" : "Sorghum_pi562622phb122"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI562623_PHB118",
-                        "key" : "Sorghum_pi562623phb118"
-                     },
-                     {
-                        "key" : "Sorghum_pi562624pha118",
-                        "title" : "Sorghum bicolor ssp. bicolor PI562624_PHA118"
-                     },
-                     {
-                        "key" : "Sorghum_pi562625pha122",
-                        "title" : "Sorghum bicolor ssp. bicolor PI562625_PHA122"
-                     },
-                     {
-                        "key" : "Sorghum_pi574398pha651",
-                        "title" : "Sorghum bicolor ssp. bicolor PI574398_PHA651"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI574406_PHA151",
-                        "key" : "Sorghum_pi574406pha151"
-                     },
-                     {
-                        "key" : "Sorghum_pi574407phb151",
-                        "title" : "Sorghum bicolor ssp. bicolor PI574407_PHB151"
-                     },
-                     {
-                        "key" : "Sorghum_pi594354phwiabqe",
-                        "title" : "Sorghum bicolor ssp. bicolor PI594354_PHWIABQE"
-                     },
-                     {
-                        "key" : "Sorghum_pi594355phb1cgqf",
-                        "title" : "Sorghum bicolor ssp. bicolor PI594355_PHB1CGQF"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI596332_PH387LM",
-                        "key" : "Sorghum_pi596332ph387lm"
-                     },
-                     {
-                        "key" : "Sorghum_pi596567ph4knye",
-                        "title" : "Sorghum bicolor ssp. bicolor PI596567_PH4KNYE"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI601264_PH227",
-                        "key" : "Sorghum_pi601264ph227"
-                     },
-                     {
-                        "key" : "Sorghum_pi601415ph232",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601415_PH232"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI601552_A8087C",
-                        "key" : "Sorghum_pi601552a8087c"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI601553_PH257",
-                        "key" : "Sorghum_pi601553ph257"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI601554_PH289",
-                        "key" : "Sorghum_pi601554ph289"
-                     },
-                     {
-                        "key" : "Sorghum_pi601555ph308",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601555_PH308"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI601556_PH309",
-                        "key" : "Sorghum_pi601556ph309"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI601557_PH310",
-                        "key" : "Sorghum_pi601557ph310"
-                     },
-                     {
-                        "key" : "Sorghum_pi601716ph328",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601716_PH328"
-                     },
-                     {
-                        "key" : "Sorghum_pi601717ph333",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601717_PH333"
-                     },
-                     {
-                        "key" : "Sorghum_pi601718pha82",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601718_PHA82"
-                     },
-                     {
-                        "key" : "Sorghum_pi601719pha86",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601719_PHA86"
-                     },
-                     {
-                        "key" : "Sorghum_pi601720phb82",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601720_PHB82"
-                     },
-                     {
-                        "key" : "Sorghum_pi601721phb86",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601721_PHB86"
-                     },
-                     {
-                        "key" : "Sorghum_pi601743hp150",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601743_HP150"
-                     },
-                     {
-                        "key" : "Sorghum_pi601744r159",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601744_R159"
-                     },
-                     {
-                        "key" : "Sorghum_pi601756r145",
-                        "title" : "Sorghum bicolor ssp. bicolor PI601756_R145"
-                     },
-                     {
-                        "key" : "Sorghum_pi602599phbcwnl",
-                        "title" : "Sorghum bicolor ssp. bicolor PI602599_PHBCWNL"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor PI602600_PHBEPOYJ",
-                        "key" : "Sorghum_pi602600phbepoyj"
-                     },
-                     {
-                        "key" : "Sorghum_r93194522",
-                        "title" : "Sorghum bicolor ssp. bicolor R931945-2-2"
-                     },
-                     {
-                        "key" : "Sorghum_rio",
-                        "title" : "Sorghum bicolor ssp. bicolor Rio"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor Tx2783",
-                        "key" : "Sorghum_tx2783pac"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. bicolor Tx430",
-                        "key" : "Sorghum_tx430nano"
-                     },
-                     {
-                        "key" : "Sorghum_tx436pac",
-                        "title" : "Sorghum bicolor ssp. bicolor Tx436"
-                     },
-                     {
-                        "key" : "Sorghum_pi564085wkmiii",
-                        "title" : "Sorghum bicolor ssp. drummondii PI564085_WKMIII"
-                     },
-                     {
-                        "key" : "Sorghum_pi595221excels235",
-                        "title" : "Sorghum bicolor ssp. drummondii PI595221_EXCELS235"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. verticilliflorum 353",
-                        "key" : "Sorghum_353"
-                     },
-                     {
-                        "title" : "Sorghum bicolor ssp. verticilliflorum AusTRCF317961",
-                        "key" : "Sorghum_austrcf317961"
-                     },
-                     {
-                        "title" : "Sorghum chineseamber",
-                        "key" : "Sorghum_chineseamber"
-                     },
-                     {
-                        "key" : "Sorghum_grassl",
-                        "title" : "Sorghum grassl"
-                     },
-                     {
-                        "key" : "Sorghum_leoti",
-                        "title" : "Sorghum leoti"
-                     },
-                     {
-                        "key" : "Sorghum_s3691",
-                        "title" : "Sorghum propinquum ssp. S369-1"
-                     },
-                     {
-                        "key" : "Sorghum_riouncc",
-                        "title" : "Sorghum riouncc"
-                     },
-                     {
-                        "title" : "Zea mays B73 v4",
-                        "key" : "Zea_maysb73v4"
-                     },
-                     {
-                        "title" : "Zea mays B73 v5",
-                        "key" : "Zea_maysb73"
+                        "isFolder" : true,
+                        "title" : "Magnoliophyta (59)",
+                        "key" : "Magnoliophyta",
+                        "children" : [
+                           {
+                              "title" : "Poaceae (57)",
+                              "key" : "Poaceae",
+                              "children" : [
+                                 {
+                                    "isFolder" : true,
+                                    "title" : "Andropogoneae (56)",
+                                    "children" : [
+                                       {
+                                          "title" : "Sorghum (1)",
+                                          "key" : "Sorghum",
+                                          "children" : [
+                                             {
+                                                "key" : "Sorghum_bicolor",
+                                                "title" : "Sorghum bicolor ssp. bicolor BTx623"
+                                             }
+                                          ],
+                                          "isFolder" : true
+                                       },
+                                       {
+                                          "isFolder" : true,
+                                          "children" : [
+                                             {
+                                                "key" : "Zea_diploperennisgigi",
+                                                "title" : "Zea diploperennis gigi"
+                                             },
+                                             {
+                                                "title" : "Zea diploperennis momo",
+                                                "key" : "Zea_diploperennismomo"
+                                             },
+                                             {
+                                                "title" : "Zea mays B73 v3",
+                                                "key" : "Zea_maysb73v3"
+                                             },
+                                             {
+                                                "title" : "Zea mays B73 v4",
+                                                "key" : "Zea_maysb73v4"
+                                             },
+                                             {
+                                                "key" : "Zea_maysb73",
+                                                "title" : "Zea mays B73 v5"
+                                             },
+                                             {
+                                                "key" : "Zea_maysti11",
+                                                "title" : "Zea mays TIL11"
+                                             },
+                                             {
+                                                "title" : "Zea mays a632",
+                                                "key" : "Zea_maysa632"
+                                             },
+                                             {
+                                                "title" : "Zea mays b73_Ab10",
+                                                "key" : "Zea_maysb73ab10"
+                                             },
+                                             {
+                                                "title" : "Zea mays b97",
+                                                "key" : "Zea_maysb97"
+                                             },
+                                             {
+                                                "key" : "Zea_mayschang72",
+                                                "title" : "Zea mays chang-7_2"
+                                             },
+                                             {
+                                                "key" : "Zea_mayscml103",
+                                                "title" : "Zea mays cml103"
+                                             },
+                                             {
+                                                "key" : "Zea_mayscml228",
+                                                "title" : "Zea mays cml228"
+                                             },
+                                             {
+                                                "key" : "Zea_mayscml247",
+                                                "title" : "Zea mays cml247"
+                                             },
+                                             {
+                                                "title" : "Zea mays cml277",
+                                                "key" : "Zea_mayscml277"
+                                             },
+                                             {
+                                                "title" : "Zea mays cml322",
+                                                "key" : "Zea_mayscml322"
+                                             },
+                                             {
+                                                "key" : "Zea_mayscml333",
+                                                "title" : "Zea mays cml333"
+                                             },
+                                             {
+                                                "key" : "Zea_mayscml52",
+                                                "title" : "Zea mays cml52"
+                                             },
+                                             {
+                                                "title" : "Zea mays cml69",
+                                                "key" : "Zea_mayscml69"
+                                             },
+                                             {
+                                                "title" : "Zea mays dan340",
+                                                "key" : "Zea_maysdan340"
+                                             },
+                                             {
+                                                "key" : "Zea_mayshp301",
+                                                "title" : "Zea mays hp301"
+                                             },
+                                             {
+                                                "key" : "Zea_mayshuangzaosi",
+                                                "title" : "Zea mays huangzaosi"
+                                             },
+                                             {
+                                                "key" : "Zea_maysil14h",
+                                                "title" : "Zea mays il14h"
+                                             },
+                                             {
+                                                "title" : "Zea mays jing724",
+                                                "key" : "Zea_maysjing724"
+                                             },
+                                             {
+                                                "title" : "Zea mays jing92",
+                                                "key" : "Zea_maysjing92"
+                                             },
+                                             {
+                                                "title" : "Zea mays ki11",
+                                                "key" : "Zea_mayski11"
+                                             },
+                                             {
+                                                "title" : "Zea mays ki3",
+                                                "key" : "Zea_mayski3"
+                                             },
+                                             {
+                                                "title" : "Zea mays ky21",
+                                                "key" : "Zea_maysky21"
+                                             },
+                                             {
+                                                "key" : "Zea_maysm162w",
+                                                "title" : "Zea mays m162w"
+                                             },
+                                             {
+                                                "title" : "Zea mays m37w",
+                                                "key" : "Zea_maysm37w"
+                                             },
+                                             {
+                                                "key" : "Zea_maysmo18w",
+                                                "title" : "Zea mays mo18w"
+                                             },
+                                             {
+                                                "title" : "Zea mays ms71",
+                                                "key" : "Zea_maysms71"
+                                             },
+                                             {
+                                                "title" : "Zea mays nc350",
+                                                "key" : "Zea_maysnc350"
+                                             },
+                                             {
+                                                "title" : "Zea mays nc358",
+                                                "key" : "Zea_maysnc358"
+                                             },
+                                             {
+                                                "key" : "Zea_maysoh43",
+                                                "title" : "Zea mays oh43"
+                                             },
+                                             {
+                                                "title" : "Zea mays oh7b",
+                                                "key" : "Zea_maysoh7b"
+                                             },
+                                             {
+                                                "title" : "Zea mays s37",
+                                                "key" : "Zea_mayss37"
+                                             },
+                                             {
+                                                "title" : "Zea mays tx303",
+                                                "key" : "Zea_maystx303"
+                                             },
+                                             {
+                                                "title" : "Zea mays tzi8",
+                                                "key" : "Zea_maystzi8"
+                                             },
+                                             {
+                                                "key" : "Zea_maysxu178",
+                                                "title" : "Zea mays xu178"
+                                             },
+                                             {
+                                                "title" : "Zea mays ye478",
+                                                "key" : "Zea_maysye478"
+                                             },
+                                             {
+                                                "key" : "Zea_mayszheng58",
+                                                "title" : "Zea mays zheng58"
+                                             },
+                                             {
+                                                "isFolder" : true,
+                                                "title" : "Zea maysCML69 (5)",
+                                                "children" : [
+                                                   {
+                                                      "title" : "Zea mays huehuetenagensis rimhu001",
+                                                      "key" : "Zea_mayshuehuetenagensisrimhu001"
+                                                   },
+                                                   {
+                                                      "key" : "Zea_maysmexicanatil18",
+                                                      "title" : "Zea mays mexicana til18"
+                                                   },
+                                                   {
+                                                      "key" : "Zea_maysmexicanatil25",
+                                                      "title" : "Zea mays mexicana til25"
+                                                   },
+                                                   {
+                                                      "title" : "Zea mays parviglumis til01",
+                                                      "key" : "Zea_maysparviglumistil01"
+                                                   },
+                                                   {
+                                                      "key" : "Zea_maysparviglumistil11",
+                                                      "title" : "Zea mays parviglumis til11"
+                                                   }
+                                                ],
+                                                "key" : "Zea maysCML69"
+                                             },
+                                             {
+                                                "key" : "Zea_maysa188",
+                                                "title" : "Zea maysa188"
+                                             },
+                                             {
+                                                "title" : "Zea maysdk105",
+                                                "key" : "Zea_maysdk105"
+                                             },
+                                             {
+                                                "key" : "Zea_maysep1",
+                                                "title" : "Zea maysep1"
+                                             },
+                                             {
+                                                "key" : "Zea_maysf7",
+                                                "title" : "Zea maysf7"
+                                             },
+                                             {
+                                                "title" : "Zea maysmo17",
+                                                "key" : "Zea_maysmo17"
+                                             },
+                                             {
+                                                "title" : "Zea mayspe0075",
+                                                "key" : "Zea_mayspe0075"
+                                             },
+                                             {
+                                                "key" : "Zea_maysph207",
+                                                "title" : "Zea maysph207"
+                                             },
+                                             {
+                                                "key" : "Zea_maysw22",
+                                                "title" : "Zea maysw22"
+                                             },
+                                             {
+                                                "key" : "Zea_nicaraguensispi615697",
+                                                "title" : "Zea nicaraguensis pi615697"
+                                             }
+                                          ],
+                                          "key" : "Zea",
+                                          "title" : "Zea (55)"
+                                       }
+                                    ],
+                                    "key" : "Andropogoneae"
+                                 },
+                                 {
+                                    "key" : "Oryza_sativa",
+                                    "title" : "Oryza sativa Japonica Nipponbare"
+                                 }
+                              ],
+                              "isFolder" : true
+                           },
+                           {
+                              "isFolder" : true,
+                              "children" : [
+                                 {
+                                    "key" : "Arabidopsis_thaliana",
+                                    "title" : "Arabidopsis thaliana"
+                                 },
+                                 {
+                                    "title" : "Vitis vinifera",
+                                    "key" : "Vitis_vinifera"
+                                 }
+                              ],
+                              "key" : "rosids",
+                              "title" : "rosids (2)"
+                           }
+                        ]
+                     },
+                     {
+                        "title" : "Selaginella moellendorffii",
+                        "key" : "Selaginella_moellendorffii"
                      }
                   ],
-                  "title" : "Warm season grasses (C4) (68)",
-                  "key" : "Warm season grasses (C4)",
-                  "isFolder" : true
+                  "key" : "Tracheophyta",
+                  "title" : "Tracheophyta (60)"
                }
             ],
-            "title" : "Grasses (69)"
+            "key" : "Viridiplantae"
          }
       ],
-      "title" : "Monocots (69)"
-   },
-   {
-      "children" : [
-         {
-            "key" : "Selaginella_moellendorffii",
-            "title" : "Selaginella moellendorffii"
-         },
-         {
-            "key" : "Chlamydomonas_reinhardtii",
-            "title" : "Chlamydomonas reinhardtii"
-         }
-      ],
-      "title" : "Other (2)",
-      "isFolder" : true,
-      "key" : "Other"
+      "key" : "Eukaryota",
+      "title" : "Eukaryota (62)",
+      "isFolder" : true
    }
 ]
 ;
